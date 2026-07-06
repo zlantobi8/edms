@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMDMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div id="login-screen">
+  <div class="login-shell">
+    <div class="login-brand">
+      <div>
+        <div class="crest">FP</div>
+        <div class="eyebrow" id="brand-eyebrow">Federal Polytechnic Ado-Ekiti</div>
+        <h1 id="brand-title">Examination Malpractice Detection &amp; Management System</h1>
+        <p class="desc">Centralised monitoring, reporting and case management for examination integrity across the institution.</p>
+      </div>
+      <div class="brand-foot">
+        Department of Software and Web Development<br>
+        Runs entirely offline &mdash; your data stays in this browser's local storage.
+      </div>
+    </div>
+    <div class="login-form-side">
+      <h2>Sign in to continue</h2>
+      <div class="sub">Select your role and enter your credentials.</div>
+      <div class="role-tabs" id="role-tabs">
+        <button class="role-tab active" data-role="admin" onclick="App.Main.selectRole('admin')">Admin</button>
+        <button class="role-tab" data-role="invigilator" onclick="App.Main.selectRole('invigilator')">Invigilator</button>
+        <button class="role-tab" data-role="student" onclick="App.Main.selectRole('student')">Student</button>
+      </div>
+      <div class="login-error" id="login-error">Please enter both fields to continue.</div>
+      <div id="login-form">
+        <div class="field">
+          <label id="id-label">Email or Staff ID</label>
+          <input type="text" id="login-id" placeholder="admin@fpaedu.ng" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault(); App.Main.handleLogin(event);}">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault(); App.Main.handleLogin(event);}">
+        </div>
+        <button type="button" class="btn btn-gold btn-block" onclick="App.Main.handleLogin(event)">Sign in</button>
+        <div class="login-hint-box" id="login-hint"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP SHELL ================= -->
+<div id="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="crest">FP</div>
+      <div class="txt"><b>EMDMS</b><span id="sidebar-institution">Ado-Ekiti Polytechnic</span></div>
+    </div>
+    <nav id="sidebar-nav"></nav>
+    <div class="sidebar-foot">
+      <div class="who">
+        <div class="av" id="who-av">A</div>
+        <div class="meta"><b id="who-name">&mdash;</b><span id="who-role">&mdash;</span></div>
+      </div>
+      <button class="btn btn-ghost btn-block btn-sm" onclick="App.Main.logout()" style="color:#D9DEE8; border-color:rgba(255,255,255,0.2);">Sign out</button>
+    </div>
+  </aside>
+  <div class="main-col">
+    <div class="topbar">
+      <div>
+        <h2 id="page-title">Overview</h2>
+        <div class="meta-line" id="page-sub">&mdash;</div>
+      </div>
+      <div class="topbar-right">
+        <span class="clock" id="clock">&mdash;</span>
+        <div class="notif-wrap">
+          <button class="notif-btn" onclick="App.Router.toggleNotifications()" title="Notifications">
+            &#128276;
+            <span class="notif-badge" id="notif-badge">0</span>
+          </button>
+          <div class="notif-panel" id="notif-panel"></div>
+        </div>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- ================= SHARED OVERLAYS (reused by every CRUD screen) ================= -->
+<div class="modal-center-overlay" id="generic-modal-overlay">
+  <div class="modal-box">
+    <div class="drawer-head">
+      <h3 id="modal-title">&nbsp;</h3>
+      <button class="close-x" onclick="App.Components.closeModal()">&times;</button>
+    </div>
+    <div class="drawer-body" id="modal-body"></div>
+    <div class="drawer-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<div class="overlay" id="generic-drawer-overlay">
+  <div class="drawer" id="drawer-content"></div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- ================= APPLICATION MODULES ================= -->
+<!-- Classic scripts (not type=module) on purpose: this app is opened directly
+     from disk via file:// with no server, and ES module imports are blocked
+     by CORS in that context. Everything below attaches to a single global
+     App namespace instead. -->
+<script src="js/constants.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/database.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/components.js"></script>
+<script src="js/state.js"></script>
+<script src="js/router.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/invigilator.js"></script>
+<script src="js/student.js"></script>
+<script src="js/cbt.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
